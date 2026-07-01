@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Juego</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; }
+        body { background-image: url('https://i.ibb.co/CZK4bGN/Screenshot-20260628-114023-2.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
+        #menu-btn { cursor: pointer; padding: 1px; position: absolute;  top: 10px; left: 25px; z-index: 10; font-size: 21px; }
+        
+        #segundo-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.ibb.co/KxNDJQjL/Screenshot-20260628-114028-2.jpg'); background-size: cover; background-position: center; z-index: 20; }
+        #btn-pago-invisible { position: absolute; top: 25%; left: 5%; width: 30%; height: 5%; cursor: pointer; background: transparent; border: none; z-index: 25; }
+        
+        #tercer-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.ibb.co/svmrRycd/Screenshot-20260628-114032-2.jpg'); background-size: cover; background-position: center; z-index: 30; }
+        #btn-pago-movil { position: absolute; top: 40%; left: 5%; width: 30%; height: 5%; cursor: pointer; background: transparent; border: none; z-index: 35; }
+        
+        #cuarto-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.ibb.co/tpswR0W2/Screenshot-20260628-114039-2.jpg'); background-size: cover; background-position: center; z-index: 40; }
+        #btn-confirmar-invisible { position: absolute; top: 48%; left: 5%; width: 30%; height: 5%; cursor: pointer; background: transparent; border: none; z-index: 45; }
+
+        #quinto-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: white; overflow-y: auto; z-index: 50; }
+        
+        .contenedor-scroll { width: 100%; max-width: 400px; height: 100vh; overflow-y: auto; background-color: white; line-height: 0; margin: auto; }
+        .contenedor-imagen { position: relative; width: 100%; background-color: white; }
+        .img-larga { display: block; width: 100%; height: auto; margin-top: -2px; border: none; }
+ 
+        /* --- ESTILOS DE TEXTO NEGRO SÓLIDO (SIN EFECTOS GRISES) --- */
+        .campo-texto { position: absolute; background: transparent; border: none; outline: none; color: #000; font-size: 16px; width: 80%; padding: 5px; }
+     
+        
+        
+        /* Modifica tu clase texto-comprobante así en el CSS: */
+
+.texto-comprobante {
+    position: absolute;
+    color: #000 !important; 
+    font-size: 12px;
+    /* Ajusta este valor: 400 es normal, 600 es negrita media, 800 es muy grueso */
+    font-weight: 700 !important; 
+    background: transparent !important;
+    word-break: break-all;
+    width: 45%;
+    /* Usamos una tipografía que se vea igual en ambos lados */
+    font-family: 'Segoe UI' !important;
+}
+
+/* Y añade esto para asegurar que el dato de la derecha no sea más grueso que el de la izquierda */
+#res-banco, #res-telefono, #res-cedula, #res-monto {
+    font-weight: 500 !important; /* Mismo grosor que el resto */
+}
+
+        .input-cedula { top: 54px; left: 17%; } 
+        .input-telefono { top: 137px; left: 17%; }
+        .input-monto { top: 235px; left: 17%; }
+        
+        .input-banco { 
+            top: -35px; 
+            left: 17%; 
+            width: 70%; 
+            height: 40px; 
+        }
+
+        #btn-accion-cambio { position: absolute; top: -50px; left: 25%; width: 50%; height: 50px; background-color: transparent; border: none; cursor: pointer; z-index: 60; }
+
+        #sexto-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.ibb.co/1fMVTZz6/Screenshot-20260628-153139-2.jpg'); background-size: cover; background-position: center; background-attachment: fixed; z-index: 70; overflow: hidden; }
+        .contenedor-scroll-v { width: 320px; height: 35vh; overflow-y: auto; position: absolute; top: 42%; left: 55%; transform: translateX(-50%); background-color: white; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .img-larga-v { display: block; width: 100%; height: auto; margin-top: -5px; border: none; }
+
+        .btn-banco-invisible { 
+            position: absolute; 
+            width: 100px; 
+            height: 20px; 
+            background: transparent; 
+            opacity: 0.5; 
+            border: 0px solid yellow; 
+            cursor: pointer; 
+            z-index: 80; 
+        }
+
+        /* --- SÉPTIMO FONDO --- */
+        #septimo-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://i.postimg.cc/KctqzSPT/Gemini-Generated-Image-76f1qa76f1qa76f1.png'); background-size: cover; background-position: center; z-index: 90; font-family: sans-serif; }
+        
+         #res-banco { 
+    top: 25.6%; 
+    left: 51%; 
+    font-weight: bold; 
+    font-size: 13px; 
+    line-height: 1.4; /* Asegura un pequeño espacio entre líneas */
+}
+     #res-telefono { top: 41.7%; left: 51%; }
+        #res-cedula { top: 49.85%; left: 51%; }
+        #res-monto { top: 58.1%; left: 51%; font-weight: bold; }
+        
+        #btn-pagar-final { position: absolute; top: 38%; left: 10%; width: 80%; height: 15%; cursor: pointer; background: transparent; border: none; z-index: 65; }
+    </style>
+</head>
+<body>
+
+    <div id="menu-btn">&#9776;</div>
+    <div id="segundo-fondo"><div id="btn-pago-invisible"></div></div>
+    <div id="tercer-fondo"><div id="btn-pago-movil"></div></div>
+    <div id="cuarto-fondo"><div id="btn-confirmar-invisible"></div></div>
+
+    <div id="quinto-fondo">
+        <div class="contenedor-scroll">
+            <div class="contenedor-imagen">
+                <img src="https://i.ibb.co/Gvzsghbv/20260628-035628.jpg" class="img-larga">
+            </div>
+            <div class="contenedor-imagen" style="background-color: white;">
+                <img src="https://i.ibb.co/SXRSd26h/20260628-025509.jpg" class="img-larga">
+                <input type="text" class="campo-texto input-cedula" id="in-cedula" placeholder="Cédula">
+                <input type="text" class="campo-texto input-telefono" id="in-telefono" placeholder="Teléfono">
+                <input type="text" class="campo-texto input-monto" id="in-monto" placeholder="Monto en (Bs.)">
+                <input type="text" class="campo-texto input-banco" id="display-banco" placeholder="" readonly>
+                <div id="btn-accion-cambio"></div>
+            </div>
+            <div class="contenedor-imagen">
+                <img src="https://i.ibb.co/LzvZ6cX0/Screenshot-20260628-125940.jpg" class="img-larga">
+                <div id="btn-pagar-final"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sexto-fondo">
+        <div class="contenedor-scroll-v">
+            <div class="contenedor-imagen"><img src="https://i.ibb.co/VphCpMR0/Screenshot-20260628-153139-3.jpg" class="img-larga-v">
+                <div class="btn-banco-invisible" id="btn-banco-venezuela" style="top: 10px;"></div>
+                <div class="btn-banco-invisible" id="btn-100%-banco" style="top: 50px;"></div>
+                <div class="btn-banco-invisible" id="btn-bancamiga" style="top: 90px;"></div>
+                <div class="btn-banco-invisible" id="btn-bancaribe" style="top: 130px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-activo" style="top: 170px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-caroni" style="top: 210px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-del-tesoro" style="top: 235px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-digital" style="top: 275px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-exterior" style="top: 315px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-fondo-comun" style="top: 350px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-mercantil" style="top: 385px;"></div>
+                <div class="btn-banco-invisible" id="btn-bnc" style="top: 425px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-plaza" style="top: 460px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-sofitasa" style="top: 500px;"></div>
+                <div class="btn-banco-invisible" id="btn-banco-venezolano" style="top: 534px;"></div>
+                <div class="btn-banco-invisible" id="btn-bancrecer" style="top: 575px;"></div>
+                <div class="btn-banco-invisible" id="btn-bangente" style="top: 680px;"></div>
+                <div class="btn-banco-invisible" id="btn-banplus" style="top: 715px;"></div>
+                <div class="btn-banco-invisible" id="btn-bbva-provincial" style="top: 750px;"></div>
+                <div class="btn-banco-invisible" id="btn-del-sur" style="top: 785px;"></div>
+                <div class="btn-banco-invisible" id="btn-banesco" style="top: 610px;"></div>
+                <div class="btn-banco-invisible" id="btn-banfanb" style="top: 650px;"></div>
+            </div>
+            <div class="contenedor-imagen"><img src="https://i.ibb.co/d4F4KGhs/Screenshot-20260628-153149-2.jpg" class="img-larga-v"></div>
+            <div class="contenedor-imagen"><img src="https://i.ibb.co/JW3WWPFB/Screenshot-20260628-153157-2.jpg" class="img-larga-v"></div>
+            <div class="contenedor-imagen"><img src="https://i.ibb.co/PZXPFHfn/Screenshot-20260628-153216-2.jpg" class="img-larga-v"></div>
+        </div>
+    </div>
+
+    <div id="septimo-fondo">
+        <div id="res-banco" class="texto-comprobante"></div>
+        <div id="res-telefono" class="texto-comprobante"></div>
+        <div id="res-cedula" class="texto-comprobante"></div>
+        <div id="res-monto" class="texto-comprobante"></div>
+    </div>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() { document.getElementById('segundo-fondo').style.display = 'block'; });
+        document.getElementById('btn-pago-invisible').addEventListener('click', function() { document.getElementById('tercer-fondo').style.display = 'block'; });
+        document.getElementById('btn-pago-movil').addEventListener('click', function() { document.getElementById('cuarto-fondo').style.display = 'block'; });
+        document.getElementById('btn-confirmar-invisible').addEventListener('click', function() { document.getElementById('quinto-fondo').style.display = 'block'; });
+        
+        document.getElementById('btn-accion-cambio').addEventListener('click', function() {
+            document.getElementById('quinto-fondo').style.display = 'none';
+            document.getElementById('sexto-fondo').style.display = 'block';
+        });
+
+        // Script para permitir solo números en Cédula
+        const inputCedula = document.getElementById('in-cedula');
+        inputCedula.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+ const inputTelefono = document.getElementById('in-telefono');
+
+inputTelefono.addEventListener('input', function() {
+    // 1. Obtener solo números
+    let val = this.value.replace(/[^0-9]/g, '');
+    
+    // 2. Limitar a 11 dígitos
+    if (val.length > 11) val = val.slice(0, 11);
+    
+    // 3. Solo aplicar máscara SI tiene los 11 dígitos completos
+    if (val.length === 11) {
+        this.value = val.substring(0, 4) + '***' + val.slice(-4);
+    } else {
+        // Mientras esté escribiendo (menos de 11), que se vean los números normales
+        this.value = val;
+    }
+});
+ 
+ 
+        // Script para formato de monto: 1.000,00
+        const inputMonto = document.getElementById('in-monto');
+        inputMonto.addEventListener('input', function() {
+            let val = this.value.replace(/[^0-9]/g, '');
+            if (val === "") { this.value = ""; return; }
+            let num = parseInt(val, 10) / 100;
+            this.value = num.toLocaleString('es-VE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        });
+
+        const displayBanco = document.getElementById('display-banco');
+        function configurarBanco(elementId, textovalle) {
+            document.getElementById(elementId).addEventListener('dblclick', function() {
+                displayBanco.value = textovalle;
+                document.getElementById('sexto-fondo').style.display = 'none';
+                document.getElementById('quinto-fondo').style.display = 'block';
+            });
+        }
+
+        configurarBanco('btn-banco-venezuela', '0102 - BANCO DE VENEZUELA');
+        configurarBanco('btn-100%-banco', '0156 - 100% BANCO');
+        configurarBanco('btn-bancamiga', '0172 - BANCAMIGA BANCO UNIVERSAL, C.A.');
+        configurarBanco('btn-bancaribe', '0114 - BANCARIBE');
+        configurarBanco('btn-banco-activo', '0171 - BANCO ACTIVO');
+        configurarBanco('btn-banco-caroni', '0128 - BANCO CARONÍ');
+        configurarBanco('btn-banco-del-tesoro', '0163 - BANCO DEL TESORO');
+        configurarBanco('btn-banco-digital', '0175 - BANCO DIGITAL DE LOS TRABAJADORES');
+        configurarBanco('btn-banco-exterior', '0115 - BANCO EXTERIOR');
+        configurarBanco('btn-banco-fondo-comun', '0151 - BANCO FONDO COMÚN');
+        configurarBanco('btn-banco-mercantil', '0105 - BANCO MERCANTIL');
+        configurarBanco('btn-bnc', '0191 - BNC');
+        configurarBanco('btn-banco-plaza', '0138 - BANCO PLAZA');
+        configurarBanco('btn-banco-sofitasa', '0137 - BANCO SOFITASA');
+        configurarBanco('btn-banco-venezolano', '0104 - VENEZOLANO DE CRÉDITO');
+        configurarBanco('btn-bancrecer', '0168 - BANCRECER');
+        configurarBanco('btn-bangente', '0146 - BANGENTE');
+        configurarBanco('btn-banplus', '0174 - BANPLUS');
+        configurarBanco('btn-bbva-provincial', '0108 - BBVA PROVINCIAL');
+        configurarBanco('btn-del-sur', '0157 - DEL SUR');
+        configurarBanco('btn-banesco', '0134 - BANESCO');
+        configurarBanco('btn-banfanb', '0177 - BANFANB');
+
+        document.getElementById('btn-pagar-final').addEventListener('click', function() {
+    const bancoSeleccionado = document.getElementById('display-banco').value;
+    const cedulaInput = document.getElementById('in-cedula').value.replace(/[^0-9]/g, '');
+    const telefonoIngresado = document.getElementById('in-telefono').value;
+    const montoIngresado = document.getElementById('in-monto').value;
+
+    // --- Lógica para el formato de Cédula ---
+    let cedulaFormateada = cedulaInput;
+    
+    if (cedulaInput.length === 8) {
+        // Si tiene 8 dígitos: cambiamos el 3, 4 y 5 (índices 2, 3, 4)
+        // Ejemplo: 33427041 -> 33 + *** + 041
+        cedulaFormateada = cedulaInput.substring(0, 2) + '***' + cedulaInput.substring(5);
+    } else if (cedulaInput.length === 7) {
+        // Si tiene 7 dígitos: cambiamos el 2, 3 y 4 (índices 1, 2, 3)
+        // Ejemplo: 3342704 -> 3 + *** + 704
+        cedulaFormateada = cedulaInput.substring(0, 1) + '***' + cedulaInput.substring(4);
+    }
+
+    // --- Lógica para el Banco (separado hacia abajo) ---
+    let nombreLimpio = bancoSeleccionado.replace(/^\d+\s-\s/, '');
+    const bancoFormateado = nombreLimpio.replace(/\s/g, '<br>');
+
+    // --- Asignación al comprobante ---
+    document.getElementById('res-banco').innerHTML = bancoFormateado;
+    document.getElementById('res-telefono').innerText = telefonoIngresado;
+    document.getElementById('res-cedula').innerText = cedulaFormateada; // Aquí usamos la cédula con asteriscos
+    document.getElementById('res-monto').innerText = montoIngresado;
+
+    document.getElementById('quinto-fondo').style.display = 'none';
+    document.getElementById('septimo-fondo').style.display = 'block';
+});
+    </script>
+</body>
+</html>
